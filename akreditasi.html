@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akreditasi - Sistem Informasi FMIPA Untan</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- STYLE UTAMA --- */
+        :root {
+            --ut-yellow: #ffce00;
+            --ut-blue: #0056b3;
+            --ut-light-blue: #eef4fa;
+            --text-dark: #333;
+        }
+        body { font-family: 'Open Sans', sans-serif; color: var(--text-dark); background-color: #fff; }
+        
+        /* Navbar & Header */
+        .top-bar { background-color: var(--ut-yellow); padding: 10px 0; font-size: 0.9rem; }
+        .search-box input { border-radius: 20px; border: none; padding-left: 15px; padding-right: 40px; }
+        .social-icons a { color: var(--ut-blue); margin: 0 5px; font-size: 1.1rem; background: white; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; text-decoration: none; }
+        .call-center { font-weight: 800; color: var(--ut-blue); font-style: italic; font-size: 1.2rem; }
+        .navbar-ut { background-color: white; box-shadow: 0 2px 5px rgba(0,0,0,0.05); padding: 15px 0; }
+        .nav-link { color: #555 !important; font-weight: 600; margin: 0 10px; white-space: nowrap; }
+        
+        /* Mega Menu */
+        .navbar-ut .nav-item.dropdown { position: static; }
+        .mega-menu { width: 100%; left: 0; right: 0; padding: 30px; border-radius: 0 0 20px 20px; border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-top: 0; }
+        .mega-menu-col h6 { color: var(--ut-blue); font-weight: 700; margin-bottom: 15px; font-size: 1.1rem; }
+        .mega-menu-col ul { list-style: none; padding: 0; }
+        .mega-menu-col ul li { margin-bottom: 10px; }
+        .mega-menu-col ul li a { color: #666; text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
+        .mega-menu-col ul li a:hover { color: var(--ut-blue); }
+
+        /* Sidebar Style */
+        .sidebar-dark {
+            background-color: var(--ut-blue);
+            color: white;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .sidebar-header {
+            padding: 15px 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            background-color: rgba(0,0,0,0.05);
+        }
+        .sidebar-link {
+            display: block;
+            padding: 12px 20px;
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 0.95rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.2s;
+        }
+        .sidebar-link:hover {
+            color: var(--ut-yellow);
+            padding-left: 25px;
+            background-color: rgba(255,255,255,0.05);
+        }
+        .sidebar-link.active {
+            color: var(--ut-yellow);
+            font-weight: 700;
+            background-color: rgba(0,0,0,0.2);
+        }
+
+        /* --- CONTENT STYLE --- */
+        .page-title {
+            color: var(--ut-blue);
+            font-weight: 800;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .title-underline { width: 100%; height: 4px; background-color: var(--ut-blue); margin-bottom: 2px; }
+        .title-underline-thin { width: 100%; height: 2px; background-color: var(--ut-yellow); margin-bottom: 30px; }
+        
+        .akreditasi-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .certificate-img {
+            width: 100%;
+            max-width: 800px; /* Batasi lebar gambar agar tidak terlalu besar */
+            height: auto;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 5px;
+        }
+
+        /* Footer */
+        footer { background: linear-gradient(to right, #0066cc, #0056b3); color: white; padding-top: 50px; padding-bottom: 20px; margin-top: 50px; }
+        footer h5 { font-weight: 700; margin-bottom: 20px; }
+        footer a { color: white; text-decoration: none; font-size: 0.9rem; display: block; margin-bottom: 8px; }
+        footer a:hover { text-decoration: underline; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.2); margin-top: 30px; padding-top: 20px; text-align: center; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-3">
+                    <a href="#" class="text-dark text-decoration-none fw-bold"><i class="fas fa-bullhorn me-2"></i> Pendaftaran Mahasiswa Baru</a>
+                </div>
+                <div class="col-md-5">
+                    <div class="search-box w-100">
+                        <input type="text" class="form-control form-control-sm" placeholder="Cari">
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex justify-content-end align-items-center">
+                    <div class="social-icons me-3">
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                    <div class="call-center me-3">
+                        (0561) 577963 <span style="color: #0056b3; font-size: 0.8rem; font-weight: bold;">Prodi Sisfo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-ut sticky-top">
+        <div class="container position-relative"> 
+            <a class="navbar-brand d-flex align-items-center" href="allahuakbar.html">
+                <img src="logountan.png" alt="Logo Untan" height="60" class="me-2">
+                <div class="lh-1 d-none d-sm-block">
+                    <span class="fw-bold text-primary d-block fs-3">Universitas Tanjungpura</span>
+                    <small class="text-muted" style="font-size: 0.75rem;">Quality Is Our Concern</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle fw-bold text-primary" href="#" id="profilDropdown" role="button" data-bs-toggle="dropdown">Profil</a>
+                        <div class="dropdown-menu mega-menu" aria-labelledby="profilDropdown">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-12 mega-menu-col">
+                                        <h6>Tentang SISFO</h6>
+                                        <ul>
+                                            <li><a href="sejarah.html">Sejarah</a></li>
+                                            <li><a href="visimisi.html">Visi, Misi dan Tujuan</a></li>
+                                            <li><a href="dosenstaff.html">Dosen staff</a></li>
+                                            <li><a href="akreditasi.html">Akreditasi</a></li>
+                                            <li><a href="fasilitas.html">Fasilitas</a></li>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="akademikDropdown" role="button" data-bs-toggle="dropdown">Akademik</a>
+                        <div class="dropdown-menu mega-menu" aria-labelledby="akademikDropdown">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-12 mega-menu-col">
+                                        <h6>Layanan Akademik</h6>
+                                        <ul>
+                                            <li><a href="#">Kurikulum</a></li>
+                                            <li><a href="#">Mata Kuliah</a></li>
+                                            <li><a href="#">Program MBKM</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="kemahasiswaanDropdown" role="button" data-bs-toggle="dropdown">Kemahasiswaan</a>
+                        <div class="dropdown-menu mega-menu" aria-labelledby="kemahasiswaanDropdown">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-12 mega-menu-col">
+                                        <h6>Info Mahasiswa & Alumni</h6>
+                                        <ul>
+                                            <li><a href="#">Organisasi Mahasiswa</a></li>
+                                            <li><a href="#">Prestasi Mahasiswa</a></li>
+                                            <li><a href="#">Beasiswa</a></li>
+                                            <li><a href="#">Ikatan Alumni</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="penelitianDropdown" role="button" data-bs-toggle="dropdown">Penelitian & PKM</a>
+                        <div class="dropdown-menu mega-menu" aria-labelledby="penelitianDropdown">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-12 mega-menu-col">
+                                        <h6>Aktivitas Riset</h6>
+                                        <ul>
+                                            <li><a href="#">Penelitian</a></li>
+                                            <li><a href="#">Pengabdian kepada Masyarakat</a></li>
+                                            <li><a href="#">Publikasi Penelitian Dosen/Mahasiswa</a></li>
+                                            <li><a href="#">Daftar Judul Penelitian Dosen dan Mahasiswa</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="bg-light py-3 border-bottom mb-5">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="allahuakbar.html" class="text-decoration-none text-muted">Beranda</a></li>
+                    <li class="breadcrumb-item"><a href="#" class="text-decoration-none text-muted">Profil</a></li>
+                    <li class="breadcrumb-item active text-primary fw-bold" aria-current="page">Akreditasi</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <section class="container my-5">
+        <div class="row">
+            
+            <div class="col-lg-3">
+                <div class="sidebar-dark">
+                    <div class="sidebar-header">Tentang SISFO</div>
+                   <a href="sejarah.html" class="sidebar-link">Sejarah</a>
+                    <a href="visimisi.html" class="sidebar-link">Visi, Misi dan Tujuan</a>
+                    <a href="dosenstaff.html" class="sidebar-link">Dosen Staff</a>
+                    <a href="akreditasi.html" class="sidebar-link active">Akreditasi</a>
+                    <a href="fasilitas.html" class="sidebar-link">Fasilitas</a> </div>
+            </div>
+
+            <div class="col-lg-9 ps-lg-4 text-center"> <h1 class="page-title text-start">Akreditasi Prodi</h1> <div class="title-underline"></div>
+                <div class="title-underline-thin"></div>
+
+                <div class="content-text mt-5">
+                    <p class="akreditasi-text">
+                        Program studi Sistem Informasi mendapatkan predikat akreditasi <strong>(BAIK SEKALI)</strong> oleh Lembaga Akreditasi Mandiri Informatika dan Komputer <br>
+                        <strong>No. SK : 077/SK/LAM-INFOKOM/Ak/S/VIII/2023</strong>
+                    </p>
+
+                    <h3 class="fw-bold mb-4" style="color: #333;">Sertifikat Akreditasi</h3>
+
+                    <img src="sertif.jpg" alt="Sertifikat Akreditasi Sistem Informasi" class="certificate-img">
+                    
+                    <div class="mt-4">
+                        <a href="#" class="btn btn-primary rounded-pill px-4"><i class="fas fa-download me-2"></i> Unduh Sertifikat</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <img src="logohitam.png" alt="Logo Untan Putih" style="width: 100px; margin-bottom: 20px; filter: invert(1); mix-blend-mode: screen;">
+                    <p>Universitas Tanjungpura JL. Prof. Dr. H. Hadari Nawawi - Kode Pos: 78124</p>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5>Kontak</h5>
+                    <p><i class="fas fa-phone me-2"></i> (0561) 577963</p>
+                    <p><i class="fas fa-envelope me-2"></i> kaprodi-si@fmipa.untan.ac.id</p>
+                </div>
+                <div class="col-lg-5 mb-4">
+                    <p>&copy; Universitas Tanjungpura 1959 - 2025</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

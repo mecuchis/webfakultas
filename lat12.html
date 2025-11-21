@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEI ITB - Unofficial Mockup</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --itb-blue: #0E3676; /* Warna Biru Khas ITB/STEI */
+            --itb-gold: #f39c12;
+            --bg-light-gray: #f4f6f9;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff;
+            color: #444;
+        }
+
+        /* --- Top Bar & Navbar --- */
+        .top-bar {
+            background-color: #f8f9fa;
+            font-size: 0.85rem;
+            padding: 8px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .navbar-stei {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 1rem 0;
+        }
+        .navbar-brand img { height: 55px; }
+        .nav-link {
+            color: #333 !important;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            padding: 0 15px !important;
+        }
+        .nav-link:hover { color: var(--itb-blue) !important; }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            background: linear-gradient(rgba(14, 54, 118, 0.85), rgba(14, 54, 118, 0.7)), url('https://placehold.co/1600x900/0E3676/FFFFFF?text=Gedung+Labtek+VIII');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); /* Efek miring di bawah */
+            margin-bottom: 2rem;
+        }
+
+        /* --- Sekilas Section (NEW) --- */
+        .section-title {
+            color: var(--itb-blue);
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--itb-gold);
+            margin-top: 10px;
+        }
+        
+        /* Tab Customization */
+        .nav-pills .nav-link {
+            color: #555;
+            border-radius: 30px;
+            padding: 10px 25px;
+            font-weight: 600;
+            margin-right: 10px;
+            background-color: #f1f1f1;
+            transition: all 0.3s;
+        }
+        .nav-pills .nav-link.active {
+            background-color: var(--itb-blue);
+            color: white;
+            box-shadow: 0 4px 6px rgba(14, 54, 118, 0.3);
+        }
+        .tab-content-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--itb-blue);
+        }
+        .list-check li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 12px;
+        }
+        .list-check li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--itb-gold);
+        }
+
+        /* --- News Cards --- */
+        .card-news {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            height: 100%;
+        }
+        .card-news:hover { transform: translateY(-5px); }
+        .date-badge {
+            background-color: var(--itb-blue);
+            color: white;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .news-title { color: var(--itb-blue); font-weight: 700; text-decoration: none; }
+        
+        /* --- Footer --- */
+        footer { background-color: #1a1a1a; color: #aaa; font-size: 0.9rem; }
+        footer h5 { color: white; font-weight: 600; margin-bottom: 20px; letter-spacing: 1px; }
+        footer a { color: #aaa; text-decoration: none; transition: color 0.2s; }
+        footer a:hover { color: var(--itb-gold); }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar d-none d-md-block">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <i class="fas fa-phone-alt text-primary me-2"></i> +62 821-2065-3837
+                <span class="mx-3 text-muted">|</span>
+                <i class="fas fa-envelope text-primary me-2"></i> stei@itb.ac.id
+            </div>
+            <div>
+                <a href="#" class="text-muted me-3">Staff</a>
+                <a href="#" class="text-muted me-3">Mahasiswa</a>
+                <a href="#" class="text-muted">Alumni</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-stei sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="https://upload.wikimedia.org/wikipedia/id/thumb/9/95/Logo_ITB.png/300px-Logo_ITB.png" alt="Logo ITB" class="me-3">
+                <div class="d-flex flex-column justify-content-center">
+                    <span style="font-size: 1.4rem; font-weight: 800; color: var(--itb-blue); line-height: 1.2;">STEI ITB</span>
+                    <span style="font-size: 0.75rem; color: #666; font-weight: 500;">Sekolah Teknik Elektro dan Informatika</span>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link text-primary" href="#sekilas">Tentang STEI</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Akademik</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Riset</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section d-flex align-items-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-3">Membangun Masa Depan Teknologi</h1>
+                    <p class="lead mb-4 opacity-75">Menjadi institusi terkemuka dalam pengembangan Teknik Elektro dan Informatika untuk kemajuan bangsa.</p>
+                    <a href="#sekilas" class="btn btn-warning btn-lg text-white fw-bold px-4 rounded-pill shadow">Jelajahi Profil</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="sekilas" class="container my-5 pt-4">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="section-title">Sekilas STEI</h2>
+                <p class="text-muted w-75">Mengenal lebih dekat sejarah, visi, dan misi Sekolah Teknik Elektro dan Informatika ITB.</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-3 mb-4">
+                <div class="nav flex-column nav-pills me-3" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+                    <button class="nav-link active text-start mb-2" id="v-pills-sejarah-tab" data-bs-toggle="pill" data-bs-target="#v-pills-sejarah" type="button"><i class="fas fa-history me-2"></i> Sejarah</button>
+                    <button class="nav-link text-start mb-2" id="v-pills-visi-tab" data-bs-toggle="pill" data-bs-target="#v-pills-visi" type="button"><i class="fas fa-bullseye me-2"></i> Visi</button>
+                    <button class="nav-link text-start mb-2" id="v-pills-misi-tab" data-bs-toggle="pill" data-bs-target="#v-pills-misi" type="button"><i class="fas fa-tasks me-2"></i> Misi</button>
+                    <button class="nav-link text-start" id="v-pills-tujuan-tab" data-bs-toggle="pill" data-bs-target="#v-pills-tujuan" type="button"><i class="fas fa-star me-2"></i> Tujuan</button>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <div class="tab-content tab-content-box" id="v-pills-tabContent">
+                    <div class="tab-pane fade show active" id="v-pills-sejarah" role="tabpanel">
+                        <h3 class="h4 mb-3 text-primary">Sejarah Singkat</h3>
+                        <p>Sekolah Teknik Elektro dan Informatika (STEI-ITB) resmi didirikan pada tanggal <strong>1 Januari 2006</strong> sebagai hasil penggabungan dua departemen bersejarah di ITB, yaitu:</p>
+                        <ul>
+                            <li>Departemen Teknik Elektro (berdiri sejak 1947)</li>
+                            <li>Departemen Teknik Informatika (berdiri sejak 1982)</li>
+                        </ul>
+                        <p>Saat ini, STEI menyelenggarakan pendidikan dalam <strong>6 Program Sarjana (S1)</strong>: Teknik Elektro, Teknik Informatika, Teknik Tenaga Listrik, Teknik Telekomunikasi, Sistem dan Teknologi Informasi, serta Teknik Biomedis.</p>
+                    </div>
+
+                    <div class="tab-pane fade" id="v-pills-visi" role="tabpanel">
+                        <h3 class="h4 mb-3 text-primary">Visi Kami</h3>
+                        <blockquote class="blockquote p-3 bg-light rounded border-start border-4 border-warning">
+                            <p class="mb-0 fst-italic">"Menjadi institusi pendidikan tinggi, pengembang ilmu pengetahuan teknik elektro dan informatika yang unggul dan terkemuka di Indonesia dan diakui di dunia serta berperan aktif dalam usaha memajukan dan mensejahterakan bangsa."</p>
+                        </blockquote>
+                    </div>
+
+                    <div class="tab-pane fade" id="v-pills-misi" role="tabpanel">
+                        <h3 class="h4 mb-3 text-primary">Misi Utama</h3>
+                        <ul class="list-unstyled list-check">
+                            <li>Menyelenggarakan pendidikan tinggi dan pendidikan berkelanjutan di bidang Teknik Elektro dan Informatika dengan memanfaatkan teknologi komunikasi dan informasi.</li>
+                            <li>Mengikuti dan memelihara keterkinian (<em>state of the art</em>) serta mengembangkan ilmu pengetahuan melalui kegiatan penelitian inovatif.</li>
+                            <li>Mendiseminasikan ilmu pengetahuan dan teknologi kepada masyarakat melalui lulusan, kemitraan industri, dan pengabdian masyarakat.</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-pane fade" id="v-pills-tujuan" role="tabpanel">
+                        <h3 class="h4 mb-3 text-primary">Tujuan Strategis</h3>
+                        <ul class="list-unstyled list-check">
+                            <li>Mewujudkan STEI sebagai fakultas yang terkemuka di tingkat dunia dan bermanfaat bagi masyarakat Indonesia.</li>
+                            <li>Meningkatkan kemampuan dan menyinergikan keunggulan sumber daya STEI dengan dinamika perkembangan global.</li>
+                            <li>Mengembangkan sistem tata kelola pendidikan tinggi yang baik, terintegrasi, dan berbasis teknologi mutakhir.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container my-5">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <h2 class="section-title mb-0">Berita & Agenda</h2>
+            <a href="#" class="btn btn-outline-primary rounded-pill btn-sm">Lihat Semua</a>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card card-news">
+                    <img src="https://placehold.co/600x400/eee/999?text=Cyber+Security" class="card-img-top" alt="News">
+                    <div class="card-body">
+                        <span class="date-badge">17 Nov 2025</span>
+                        <h5 class="card-title mt-2"><a href="#" class="news-title">Studium General: AI in Cybersecurity</a></h5>
+                        <p class="card-text text-muted small">Membahas peran AI sebagai penyerang, pembela, dan korban dalam keamanan siber.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-news">
+                    <img src="https://placehold.co/600x400/eee/999?text=ICEEI+2025" class="card-img-top" alt="News">
+                    <div class="card-body">
+                        <span class="date-badge">13 Nov 2025</span>
+                        <h5 class="card-title mt-2"><a href="#" class="news-title">Call for Papers – ICEEI 2025</a></h5>
+                        <p class="card-text text-muted small">Konferensi Internasional ke-10 Teknik Elektro dan Informatika di Kuching, Malaysia.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-news">
+                    <img src="https://placehold.co/600x400/eee/999?text=Audit+Mutu" class="card-img-top" alt="News">
+                    <div class="card-body">
+                        <span class="date-badge">12 Nov 2025</span>
+                        <h5 class="card-title mt-2"><a href="#" class="news-title">Audit Eksternal oleh TÜV NORD</a></h5>
+                        <p class="card-text text-muted small">STEI ITB melaksanakan audit eksternal untuk penguatan sistem manajemen mutu.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="text-uppercase border-bottom border-secondary pb-2 d-inline-block">STEI ITB</h5>
+                    <p class="mt-3">Sekolah Teknik Elektro dan Informatika<br>Institut Teknologi Bandung</p>
+                    <p><i class="fas fa-map-marker-alt me-2"></i>Jl. Ganesa 10, Bandung<br>Jawa Barat, Indonesia</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="text-uppercase border-bottom border-secondary pb-2 d-inline-block">Tautan</h5>
+                    <ul class="list-unstyled mt-3">
+                        <li class="mb-2"><a href="#">Visi Misi</a></li>
+                        <li class="mb-2"><a href="#">Struktur Organisasi</a></li>
+                        <li class="mb-2"><a href="#">Dosen & Staf</a></li>
+                        <li class="mb-2"><a href="#">Perpustakaan</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="text-uppercase border-bottom border-secondary pb-2 d-inline-block">Akademik</h5>
+                    <ul class="list-unstyled mt-3">
+                        <li class="mb-2"><a href="#">Sarjana (S1)</a></li>
+                        <li class="mb-2"><a href="#">Magister (S2)</a></li>
+                        <li class="mb-2"><a href="#">Doktor (S3)</a></li>
+                        <li class="mb-2"><a href="#">Akreditasi</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="text-uppercase border-bottom border-secondary pb-2 d-inline-block">Media Sosial</h5>
+                    <div class="mt-3">
+                        <a href="#" class="me-3 fs-4"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="me-3 fs-4"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="me-3 fs-4"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="fs-4"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4">
+            <div class="text-center small text-secondary">
+                &copy; 2025 Sekolah Teknik Elektro dan Informatika ITB. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

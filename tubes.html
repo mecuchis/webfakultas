@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FMIPA Universitas Tanjungpura - Mockup</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ut-yellow: #ffce00;
+            --ut-blue: #0056b3; /* Biru UT */
+            --ut-light-blue: #eef4fa;
+            --text-dark: #333;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            background-color: #fff;
+        }
+
+        /* --- Top Bar (Kuning) --- */
+        .top-bar {
+            background-color: var(--ut-yellow);
+            padding: 10px 0;
+            font-size: 0.9rem;
+        }
+        .search-box {
+            position: relative;
+        }
+        .search-box input {
+            border-radius: 20px;
+            border: none;
+            padding-left: 15px;
+            padding-right: 40px;
+        }
+        .social-icons a {
+            color: var(--ut-blue);
+            margin: 0 5px;
+            font-size: 1.1rem;
+            background: white;
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+        }
+        .call-center {
+            font-weight: 800;
+            color: var(--ut-blue);
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+
+        /* --- Navbar --- */
+        .navbar-ut {
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            padding: 15px 0;
+        }
+        .nav-link {
+            color: #555 !important;
+            font-weight: 600;
+            margin: 0 10px;
+        }
+        .btn-myut {
+            border: 2px solid var(--ut-blue);
+            color: var(--ut-blue);
+            font-weight: 700;
+            border-radius: 20px;
+            padding: 5px 20px;
+        }
+        .btn-myut:hover {
+            background-color: var(--ut-blue);
+            color: white;
+        }
+
+        /* --- Content Section --- */
+        .main-heading {
+            color: var(--ut-blue);
+            font-weight: 800;
+            font-size: 3.5rem;
+            margin-bottom: 0;
+        }
+        .sub-heading {
+            color: #777;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        .content-text {
+            line-height: 1.8;
+            color: #666;
+            text-align: justify;
+        }
+
+        /* --- Blue Info Card (Kanan) --- */
+        .blue-card {
+            background-color: #0066cc; /* Biru cerah sesuai gambar */
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        .big-number {
+            font-size: 5rem;
+            font-weight: 800;
+            line-height: 1;
+            text-align: center;
+        }
+        .big-number-label {
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding-bottom: 20px;
+        }
+        .contact-list {
+            list-style: none;
+            padding: 0;
+            font-size: 0.9rem;
+        }
+        .contact-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        .contact-list i {
+            margin-right: 10px;
+            margin-top: 4px;
+            font-size: 1.2rem;
+        }
+        .btn-yellow-cta {
+            background-color: var(--ut-yellow);
+            color: var(--ut-blue);
+            font-weight: 700;
+            border: none;
+            border-radius: 30px;
+            width: 100%;
+            padding: 10px;
+        }
+
+        /* --- Program Section --- */
+        .btn-program {
+            background-color: #2d7de9; /* Biru tombol */
+            color: white;
+            font-weight: 700;
+            border-radius: 10px;
+            padding: 10px 30px;
+            border: none;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        .program-list {
+            list-style: none;
+            padding-left: 10px;
+        }
+        .program-list li {
+            margin-bottom: 10px;
+            color: #555;
+            font-weight: 500;
+            position: relative;
+            padding-left: 20px;
+        }
+        .program-list li::before {
+            content: "•";
+            color: #999;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        /* .qr-code-container img {
+            max-width: 200px;
+            border: 1px solid #ddd;
+            padding: 5px;
+        } */ /* Ini dihapus atau dikomentari */
+
+        /* --- Footer --- */
+        footer {
+            background: linear-gradient(to right, #0066cc, #0056b3);
+            color: white;
+            padding-top: 50px;
+            padding-bottom: 20px;
+            margin-top: 50px;
+        }
+        footer h5 {
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        footer a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            margin-top: 30px;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        /* --- Floating Widget --- */
+        .floating-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: white;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            padding: 5px 5px 5px 15px;
+            z-index: 1000;
+            cursor: pointer;
+        }
+        .floating-widget span {
+            font-weight: 600;
+            color: #555;
+            margin-right: 10px;
+        }
+        .floating-widget .icon-circle {
+            background-color: #0088cc;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        /* --- CSS Tambahan untuk Mega Menu --- */
+        .navbar-ut .nav-item.dropdown {
+            position: static; /* Penting agar dropdown bisa full width */
+        }
+
+        .mega-menu {
+            width: 100%;
+            left: 0;
+            right: 0;
+            padding: 30px;
+            border-radius: 0 0 20px 20px; /* Melengkung di bawah */
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-top: 0;
+        }
+
+        /* Kartu Rektor */
+        .rector-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 100%;
+            min-height: 300px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .rector-card img.rector-photo {
+            position: absolute; /* Penting untuk overlay */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Pastikan gambar mengisi area tanpa terdistorsi */
+            z-index: 1; /* Agar di bawah overlay */
+        }
+
+        /* Overlay gradasi biru di foto rektor */
+        .rector-overlay {
+            background: linear-gradient(to top, rgba(10, 55, 113, 0.9), transparent);
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .btn-sambutan {
+            background-color: var(--ut-yellow);
+            color: var(--ut-blue);
+            font-weight: bold;
+            border-radius: 30px;
+            padding: 8px 25px;
+            border: none;
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        /* Link di dalam Mega Menu */
+        .mega-menu-col h6 {
+            color: var(--ut-blue);
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .mega-menu-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .mega-menu-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .mega-menu-col ul li a {
+            color: #666;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .mega-menu-col ul li a:hover {
+            color: var(--ut-blue);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-3">
+                    <a href="#" class="text-dark text-decoration-none fw-bold"><i class="fas fa-bullhorn me-2"></i> Pendaftaran Mahasiswa Baru</a>
+                </div>
+                <div class="col-md-5">
+                    <div class="search-box w-100">
+                        <input type="text" class="form-control form-control-sm" placeholder="Cari">
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex justify-content-end align-items-center">
+                    <div class="social-icons me-3">
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                    <div class="call-center me-3">
+                        (0561) 577963 <span style="color: #0056b3; font-size: 0.8rem; font-weight: bold;">FMIPA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-ut sticky-top">
+    <div class="container position-relative"> <a class="navbar-brand d-flex align-items-center" href="#">
+            <img src="logountan.png" alt="Logo Untan" height="60" class="me-2">
+            <div class="lh-1 d-none d-sm-block">
+                <span class="fw-bold text-primary d-block fs-3">Universitas Tanjungpura</span>
+                <small class="text-muted" style="font-size: 0.75rem;">Quality Is Our Concern</small>
+            </div>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle fw-bold text-primary" href="#" id="profilDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Profil
+                    </a>
+                    <div class="dropdown-menu mega-menu" aria-labelledby="profilDropdown">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-4 mb-4 mb-lg-0">
+                                    <div class="rector-card">
+                                        <img src="pakrektor.jpg" alt="Foto Dekan FMIPA" 
+                                        class="rector-photo">                                       
+                                        <div class="rector-overlay">
+                                                <h5 class="fw-bold mb-0">Prof. Dr. Gusrizal, S.Si., M.Si.</h5>
+                                            <small>Dekan Fakultas FMIPA</small>
+                                            <br>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-8 ps-lg-5">
+                                    <div class="row">
+                                        <div class="col-md-4 mega-menu-col">
+                                            <h6>Tentang Untan</h6>
+                                            <ul>
+                                                <li><a href="#">Sejarah</a></li>
+                                                <li><a href="#">Visi, Misi dan Tujuan</a></li>
+                                                <li><a href="#">Rencana Strategis</a></li>
+                                                <li><a href="#">Struktur Organisasi Fakultas</a></li>
+                                                <li><a href="#">Akreditasi</a></li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-4 mega-menu-col">
+                                            <h6>Identitas</h6>
+                                            <ul>
+                                                <li><a href="#">Logo</a></li>
+                                                <li><a href="#">Mars & Hymne</a></li>
+                                                <li><a href="#">Panduan Identitas Visual</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#">Akademik</a></li>
+                <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#">Layanan</a></li>
+                <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#">Riset dan Inovasi</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Kontak</a></li>
+                <li class="nav-item ms-2">
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    <section class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 pe-lg-5">
+                <h1 class="main-heading">FMIPA</h1>
+                <h2 class="sub-heading">Fakultas Matematika dan Ilmu Pengetahuan Alam</h2>
+                
+                <div class="content-text mb-5">
+                    <p>Selamat datang di website resmi Fakultas Matematika dan Ilmu Pengetahuan Alam Universitas Tanjungpura (FMIPA Untan) Pontianak. Pada awal berdirinya tahun 2002, FMIPA Untan bernama Fakultas Matematika dan Ilmu Pengetahuan Alam (Persiapan). Ketika pertama kali menerima mahasiswa pada tahun akademik 2002/2003 , FMIPA Untan menyelenggarakan proses pembelajaran pada empat program studi jenjang S-1 yaitu Matematika, Fisika, Kimia, dan Biologi. Saat ini FMIPA Untan menyelenggarakan sembilan program studi jenjang S-1 (Matematika, Fisika, Kimia, Biologi, Rekayasa Sistem Komputer, Ilmu Kelautan, Sistem Informasi, Statistik, Geofisika). dan satu program studi jenjang S-2 (Kimia).  Website ini dikembangkan guna memenuhi kebutuhan internal sekaligus sebagai media informasi kegiatan FMIPA bagi masyarakat, <i>stakeholders</i>, mahasiswa, orangtua mahasiswa, dan masyarakat profesi. Informasi mengenai sejarah, profil, layanan akademik, kerja sama, program yang ditawarkan serta aktivitas lainnya dapat ditelusuri pada website ini.</p>
+                    <p>FMIPA Untan Mempunyai visi untuk <b><i>“Menjadi institusi unggul dalam tranformasi, pengembangan dan penyebarluasan sains dan teknologi berbasi lingkungan tropis dengan luaran berdaya saing global”</i></b>. Sebagai wujud kepedulian FMIPA Untan terhadap tujuan pembangunan nasional, FMIPA Untan terus berupaya melakukan evaluasi, pengembangan, dan pembaruan untuk merespon kebutuhan stakeholders. FMIPA Untan selalu terus mengembangkan dirinya dan melakukan perbaikan dalam berbagai sisi sesuai Komitmen kami untuk menjadikan <b><i>“QUALITY IS OUR CONCERN”</i></b>.</p>
+                    <p>Dengan senang hati kami menerima komentar, saran, dan kerja sama guna perbaikan secara berkesinambungan dalam upaya berkontribusi dalam pengembangan riset dan pengetahuan di Indonesia.</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12"> <button class="btn btn-program mb-3">Program Sarjana</button>
+                        <ul class="program-list">
+                            <li>Matematika</li>
+                            <li>Fisika</li>
+                            <li>Kimia</li>
+                            <li>Biologi</li>
+                            <li>Rekayasa Sistem Komputer</li>
+                            <li>Sistem Informasi</li>
+                            <li>Ilmu Kelautan</li>
+                            <li>Statistika</li>
+                            <li>Geofisika</li>
+                        </ul>
+                    </div>
+                    </div>
+            </div>
+
+            <div class="col-lg-4 mt-4 mt-lg-0">
+                <div class="blue-card">
+                    <div class="big-number">9</div>
+                    <div class="big-number-label">Program Studi</div>
+                    
+                    <h5 class="mb-3">Info Kontak</h5>
+                    <ul class="contact-list">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>JL. Prof. Dr. H. Hadari Nawawi - Kode Pos: 78124</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@fmipa.untan.ac.id</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <span>(0561) 577963</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="d-flex justify-content-center gap-3 mb-4 mt-4">
+                        <a href="#" class="text-white fs-4"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="fab fa-youtube"></i></a>
+                    </div>
+
+                    <button class="btn btn-yellow-cta">Website Jurusan <i class="fas fa-chevron-right ms-1"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <img 
+                    src="logohitam.png" 
+                    alt="Logo Untan" 
+                    style="width: 100px; margin-bottom: 20px; filter: invert(1); mix-blend-mode: screen;">
+                    <p>Universitas Tanjungpura JL. Prof. Dr. H. Hadari Nawawi - Kode Pos: 78124</p>
+                </div>
+
+                <div class="col-lg-3 mb-4">
+                    <h5>Kontak</h5>
+                    <p><i class="fas fa-phone me-2"></i> (0561) 577963</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@fmipa.untan.ac.id</p>
+                    <div class="mt-3">
+                        <a href="#" class="d-inline me-2 fs-5"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="d-inline me-2 fs-5"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="d-inline me-2 fs-5"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="d-inline me-2 fs-5"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="d-inline fs-5"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-6 mb-4">
+                    <a href="#">STAFF</a>
+                    <a href="#">WEBMAIL</a>
+                    <a href="#">PD-DIKTI</a>
+                </div>
+
+                <div class="col-lg-2 col-6 mb-4">
+                    <a href="#">DIKTI</a>
+                    <a href="#">KEMDIKBUDRISTEK</a>
+                    <a href="#">KOMDIGI</a>
+                </div>
+                 
+                 <div class="col-lg-1 col-6 mb-4">
+                    <a href="#">AAOU</a>
+                    <a href="#">ICDE</a>
+                    <a href="#">OEC</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; Universitas Tanjungpura 1959 - 2025
+            </div>
+        </div>
+    </footer>
+
+    <div class="floating-widget">
+        <span>Hubungi Kami!</span>
+        <div class="icon-circle">
+            <i class="fab fa-whatsapp"></i>
+        </div>
+    </div>
+
+    <div class="accessibility-icon">
+        <i class="fas fa-wheelchair"></i>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

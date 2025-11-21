@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <title>Siakad Harvard University</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        
+        body { margin: 0; font-family: Arial, sans-serif; background: #f9f9f9; color: #333; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background: #0056b3; color: white; padding: 15px 20px; text-align: center; }
+        header h1 { margin: 0; }
+        .container { display: flex; flex: 1; }
+        nav { width: 250px; background: #f0f0f0; padding: 20px; box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); }
+        nav ul { list-style: none; padding: 0; }
+        nav ul li { margin-bottom: 15px; }
+        nav ul li a { text-decoration: none; color: #333; font-weight: bold; transition: color 0.3s; cursor: pointer; display: block; }
+        nav ul li a:hover { color: #0056b3; }
+        .form-box { margin-top: 20px; padding: 10px; background: #fff; border-radius: 8px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); }
+        .form-box h3 { margin-top: 0; font-size: 16px; text-align: center; }
+        .form-box label { font-size: 14px; display: block; margin-top: 10px; }
+        .form-box input, .form-box textarea { width: 100%; padding: 6px; margin-top: 5px; border-radius: 5px; border: 1px solid #ccc; font-size: 14px; box-sizing: border-box; }
+        .form-box button { margin-top: 10px; width: 100%; padding: 8px; background: #0056b3; color: white; border: none; border-radius: 5px; font-size: 14px; cursor: pointer; transition: background 0.3s; }
+        .form-box button:hover { background: #004494; }
+        main { flex: 1; padding: 20px; overflow-y: auto; }
+        .profile-box { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); margin-bottom: 30px; }
+        .profile-content { display: flex; align-items: center; gap: 20px; }
+        .profile-picture img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid #0056b3; }
+        .profile-details p { margin: 5px 0; font-size: 16px; }
+        .profile-details p strong { display: inline-block; width: 180px; }
+        h2 { margin-top: 0; }
+        #matakuliah-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; margin-top: 20px; }
+        .matakuliah-item { background: white; padding: 15px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); text-align: center; cursor: pointer; transition: transform 0.2s, background 0.2s; }
+        .matakuliah-item:hover { background: #f0f0f0; transform: scale(1.05); }
+        .matakuliah-title { font-size: 18px; margin: 10px 0; color: #222; }
+        .matakuliah-sks { font-weight: bold; color: #0056b3; }
+        #detail { margin-top: 30px; padding: 15px; background: white; border-radius: 10px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); display: none; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); }
+        table thead { background: #0056b3; color: white; }
+        table th, table td { padding: 10px 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        table tbody tr:hover { background-color: #f0f0f0; }
+        table tfoot { font-weight: bold; }
+        footer { background: #333; color: white; text-align: center; padding: 10px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Sistem Informasi Akademik</h1>
+        <p>Selamat Datang di Sistem Informasi Harvard University</p>
+    </header>
+    <div class="container">
+        <nav>
+            <ul>
+                <li><a href="#" id="navDashboard">Dashboard</a></li>
+                <li><a href="#" id="navDaftarMK">Daftar Mata Kuliah</a></li>
+                <li><a href="#" id="navJadwal">Jadwal Kuliah</a></li>
+                <li><a href="#" id="navTranskrip">Transkrip Nilai</a></li>
+            </ul>
+            <div class="form-box">
+                <h3>Tambah Mata Kuliah</h3>
+                <label for="kodeMK">Kode MK:</label>
+                <input type="text" id="kodeMK" placeholder="contoh: IF201" />
+                <label for="namaMK">Nama Mata Kuliah:</label>
+                <textarea id="namaMK" rows="2" placeholder="contoh: Pemrograman Web Dasar"></textarea>
+                <label for="sks">Jumlah SKS:</label>
+                <input type="number" id="sks" placeholder="contoh: 3" />
+                <button id="addMataKuliah">Tambah</button>
+            </div>
+        </nav>
+        <main>
+            <div id="dashboardContent">
+                <div class="profile-box">
+                    <h2>Profil Mahasiswa</h2>
+                    <div class="profile-content">
+                        <div class="profile-picture">
+                            <img src="pp.jpeg" alt="Foto Profil">
+                        </div>
+                        <div class="profile-details">
+                            <p><strong>Nama</strong>: Niki Zefanya</p>
+                            <p><strong>NIM</strong>: H1101241038</p>
+                            <p><strong>Program Studi</strong>: Sistem Informasi</p>
+                            <p><strong>Semester</strong>: 3</p>
+                            <p><strong>Dosen PA</strong>: Ferdy Febriyanto, S.Kom, M.Kom.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-box">
+                    <h2 style="text-align: center;">Perkembangan IPK per Semester</h2>
+                    <canvas id="chartIPK"></canvas>
+                </div>
+            </div>
+
+            <div id="daftarMKContent" style="display:none;">
+                <h2>Daftar Mata Kuliah</h2>
+                <div id="matakuliah-container"></div>
+                <div id="detail">
+                    <h2 id="detail-kode"></h2>
+                    <p id="detail-nama"></p>
+                    <p><strong>SKS: <span id="detail-sks"></span></strong></p>
+                </div>
+            </div>
+            
+            <div id="jadwalContent" style="display:none;">
+                <h2>Jadwal Kuliah Semester Ini</h2>
+                <table class="schedule-table">
+                     <thead>
+                         <tr>
+                             <th>Hari</th><th>Waktu</th><th>Kode MK</th><th>Mata Kuliah</th><th>Ruang</th>
+                         </tr>
+                     </thead>
+                     <tbody>
+                         <tr>
+                             <td>Senin</td><td>08:00 - 10:30</td><td>SI201</td><td>Basis Data</td><td>Lab-B</td>
+                         </tr>
+                         <tr>
+                             <td>Selasa</td><td>10:00 - 12:30</td><td>UM101</td><td>Kewirausahaan Teknologi Informasi</td><td>Teori-305</td>
+                         </tr>
+                         <tr>
+                             <td>Rabu</td><td>13:00 - 14:40</td><td>IF102</td><td>Pemrograman Web Dasar</td><td>Lab-A</td>
+                         </tr>
+                         <tr>
+                             <td>Kamis</td><td>09:00 - 11:30</td><td>IF101</td><td>Manajemen Rantai Pasok</td><td>Teori-305</td>
+                         </tr>
+                         <tr>
+                             <td>Jumat</td><td>07:30 - 10:20</td><td>IF305</td><td>Rekayasa Perangkat Lunak</td><td>Teori-305</td>
+                         </tr>
+                     </tbody>
+                </table>
+                <h2>Riwayat KRS Semester 1</h2>
+                <table>
+                     <thead>
+                         <tr>
+                             <th>Kode MK</th><th>Nama Mata Kuliah</th><th>SKS</th><th>Nilai</th>
+                         </tr>
+                     </thead>
+                     <tbody>
+                         <tr>
+                             <td>IF101</td><td>Manajemen Rantai Pasok</td><td>4</td><td>A</td>
+                         </tr>
+                         <tr>
+                             <td>IF102</td><td>Pemrograman Web Dasar</td><td>3</td><td>B+</td>
+                         </tr>
+                         <tr>
+                             <td>SI201</td><td>Basis Data</td><td>3</td><td>A-</td>
+                         </tr>
+                     </tbody>
+                </table>
+                <h2>Riwayat KRS Semester 2</h2>
+                <table>
+                     <thead>
+                         <tr>
+                             <th>Kode MK</th><th>Nama Mata Kuliah</th><th>SKS</th><th>Nilai</th>
+                         </tr>
+                     </thead>
+                     <tbody>
+                         <tr>
+                             <td>UM101</td><td>Kewirausahaan Teknologi Informasi</td><td>2</td><td>B</td>
+                         </tr>
+                         <tr>
+                             <td>IF305</td><td>Rekayasa Perangkat Lunak</td><td>3</td><td>A</td>
+                         </tr>
+                         <tr>
+                             <td>IF201</td><td>Pengantar Jaringan Komputer</td><td>3</td><td>B+</td>
+                         </tr>
+                     </tbody>
+                </table>
+            </div>
+
+            <div id="transkripContent" style="display:none;">
+                <h2>Transkrip Nilai Mahasiswa</h2>
+                <table id="transkripTable">
+                    <thead>
+                        <tr>
+                            <th>Kode MK</th>
+                            <th>Nama Mata Kuliah</th>
+                            <th>SKS</th>
+                            <th>Nilai</th>
+                            <th>Bobot</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="4"><strong>Total SKS Lulus</strong></td>
+                            <td id="totalSks"></td>
+                        </tr>
+                        <tr>
+                            <td colspan="4"><strong>Indeks Prestasi Kumulatif (IPK)</strong></td>
+                            <td id="ipk"></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </main>
+    </div>
+    <footer>
+        <p>&copy; 2025 Harvard University | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        
+        const matakuliah = [
+            { kode: "IF101", nama: "Manajemen Rantai Pasok", sks: 4 }, { kode: "IF102", nama: "Pemrograman Web Dasar", sks: 3 }, { kode: "SI201", nama: "Basis Data", sks: 3 }, { kode: "UM101", nama: "Kewirausahaan Teknologi Informasi", sks: 2 }, { kode: "IF305", nama: "Rekayasa Perangkat Lunak", sks: 3 }, { kode: "IF201", nama: "Pengantar Jaringan Komputer", sks: 3 },
+        ];
+        
+        const riwayatNilai = [
+            { semester: 1, kode: "IF101", nilai: "A" }, { semester: 1, kode: "IF102", nilai: "B+" }, { semester: 1, kode: "SI201", nilai: "A-" }, { semester: 2, kode: "UM101", nilai: "B" }, { semester: 2, kode: "IF305", nilai: "A" }, { semester: 2, kode: "IF201", nilai: "B+" },
+        ];
+
+        const matakuliahContainer = document.getElementById("matakuliah-container");
+        const detailBox = document.getElementById("detail");
+        const detailKode = document.getElementById("detail-kode");
+        const detailNama = document.getElementById("detail-nama");
+        const detailSks = document.getElementById("detail-sks");
+
+        function renderMataKuliah(mk) {
+            const item = document.createElement("div");
+            item.className = "matakuliah-item";
+            const title = document.createElement("div");
+            title.className = "matakuliah-title";
+            title.textContent = mk.kode;
+            const sks = document.createElement("div");
+            sks.className = "matakuliah-sks";
+            sks.textContent = `${mk.sks} SKS`;
+
+            item.appendChild(title);
+            item.appendChild(sks);
+
+            item.addEventListener("click", () => {
+                detailKode.textContent = mk.kode;
+                detailNama.textContent = mk.nama;
+                detailSks.textContent = mk.sks;
+                detailBox.style.display = "block";
+                detailBox.scrollIntoView({ behavior: "smooth" });
+            });
+            matakuliahContainer.appendChild(item);
+        }
+
+        matakuliah.forEach(renderMataKuliah);
+
+        document.getElementById("addMataKuliah").addEventListener("click", () => {
+            const kode = document.getElementById("kodeMK").value.trim();
+            const nama = document.getElementById("namaMK").value.trim();
+            const sks = document.getElementById("sks").value.trim();
+            if (kode && nama && sks) {
+                const newMatakuliah = { kode, nama, sks: parseInt(sks) };
+                renderMataKuliah(newMatakuliah);
+                document.getElementById("kodeMK").value = "";
+                document.getElementById("namaMK").value = "";
+                document.getElementById("sks").value = "";
+            } else {
+                alert("Harap isi semua field mata kuliah!");
+            }
+        });
+
+        function showContent(contentId) {
+            const sections = ["dashboardContent", "daftarMKContent", "jadwalContent", "transkripContent"];
+            sections.forEach((id) => {
+                document.getElementById(id).style.display = id === contentId ? "block" : "none";
+            });
+            detailBox.style.display = "none";
+        }
+        
+        document.getElementById("navDashboard").addEventListener("click", (e) => { e.preventDefault(); showContent("dashboardContent"); });
+        document.getElementById("navDaftarMK").addEventListener("click", (e) => { e.preventDefault(); showContent("daftarMKContent"); });
+        document.getElementById("navJadwal").addEventListener("click", (e) => { e.preventDefault(); showContent("jadwalContent"); });
+        document.getElementById("navTranskrip").addEventListener("click", (e) => { e.preventDefault(); showContent("transkripContent"); });
+
+        const ctxIPK = document.getElementById('chartIPK');
+        new Chart(ctxIPK, {
+            type: 'line',
+            data: {
+                labels: ['Semester 1', 'Semester 2', 'Semester 3 (Hipotetis)'],
+                datasets: [{
+                    label: 'Indeks Prestasi Kumulatif (IPK)',
+                    data: [3.70, 3.49, 3.80],
+                    fill: false,
+                    borderColor: 'rgba(0, 86, 179, 1)',
+                    backgroundColor: 'rgba(0, 86, 179, 0.7)',
+                    tension: 0.1,
+                    pointRadius: 5
+                }]
+            },
+            options: { responsive: true, scales: { y: { beginAtZero: false, min: 2.0, max: 4.0 } }, plugins: { legend: { position: 'top' } } }
+        });
+
+        function generateTranskrip() {
+            const transkripBody = document.querySelector("#transkripTable tbody");
+            const bobotNilai = { "A": 4.0, "A-": 3.7, "B+": 3.3, "B": 3.0, "B-": 2.7, "C+": 2.3, "C": 2.0, "D": 1.0, "E": 0.0 };
+            let totalSks = 0;
+            let totalBobot = 0;
+
+            const dataTranskrip = riwayatNilai.map(nilai => {
+                const detailMK = matakuliah.find(mk => mk.kode === nilai.kode);
+                return { ...nilai, ...detailMK };
+            });
+
+            dataTranskrip.forEach(mk => {
+                const bobot = bobotNilai[mk.nilai];
+                const totalNilai = mk.sks * bobot;
+                
+                totalSks += mk.sks;
+                totalBobot += totalNilai;
+
+                const row = `<tr>
+                    <td>${mk.kode}</td>
+                    <td>${mk.nama}</td>
+                    <td>${mk.sks}</td>
+                    <td>${mk.nilai}</td>
+                    <td>${bobot.toFixed(2)}</td>
+                </tr>`;
+                transkripBody.innerHTML += row;
+            });
+            
+            const ipk = totalBobot / totalSks;
+            document.getElementById("totalSks").textContent = totalSks;
+            document.getElementById("ipk").textContent = ipk.toFixed(2);
+        }
+
+        generateTranskrip();
+    </script>
+</body>
+</html>

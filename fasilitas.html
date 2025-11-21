@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fasilitas - Sistem Informasi FMIPA Untan</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- STYLE UTAMA (Sama dengan halaman lain) --- */
+        :root {
+            --ut-yellow: #ffce00;
+            --ut-blue: #0056b3;
+            --ut-light-blue: #eef4fa;
+            --text-dark: #333;
+        }
+        body { font-family: 'Open Sans', sans-serif; color: var(--text-dark); background-color: #fff; }
+        
+        /* Navbar & Header */
+        .top-bar { background-color: var(--ut-yellow); padding: 10px 0; font-size: 0.9rem; }
+        .search-box input { border-radius: 20px; border: none; padding-left: 15px; padding-right: 40px; }
+        .social-icons a { color: var(--ut-blue); margin: 0 5px; font-size: 1.1rem; background: white; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; text-decoration: none; }
+        .call-center { font-weight: 800; color: var(--ut-blue); font-style: italic; font-size: 1.2rem; }
+        .navbar-ut { background-color: white; box-shadow: 0 2px 5px rgba(0,0,0,0.05); padding: 15px 0; }
+        .nav-link { color: #555 !important; font-weight: 600; margin: 0 10px; white-space: nowrap; }
+        
+        /* Mega Menu */
+        .navbar-ut .nav-item.dropdown { position: static; }
+        .mega-menu { width: 100%; left: 0; right: 0; padding: 30px; border-radius: 0 0 20px 20px; border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-top: 0; }
+        .mega-menu-col h6 { color: var(--ut-blue); font-weight: 700; margin-bottom: 15px; font-size: 1.1rem; }
+        .mega-menu-col ul { list-style: none; padding: 0; }
+        .mega-menu-col ul li { margin-bottom: 10px; }
+        .mega-menu-col ul li a { color: #666; text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
+        .mega-menu-col ul li a:hover { color: var(--ut-blue); }
+
+        /* --- STYLE FASILITAS --- */
+        .page-title {
+            color: var(--ut-blue);
+            font-weight: 800;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+        }
+        .page-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--ut-yellow);
+            margin: 15px auto 0;
+        }
+
+        /* Kartu Fasilitas */
+        .facility-card {
+            border: 1px dashed #ccc; /* Border putus-putus sesuai gambar */
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            background: #fff;
+            padding: 15px;
+            text-align: center;
+        }
+        .facility-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border-style: solid; /* Berubah solid saat hover */
+            border-color: var(--ut-blue);
+        }
+        .facility-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px; /* Sudut gambar melengkung */
+            margin-bottom: 20px;
+        }
+        .facility-title {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #000;
+            margin-bottom: 10px;
+        }
+        .facility-desc {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer { background: linear-gradient(to right, #0066cc, #0056b3); color: white; padding-top: 50px; padding-bottom: 20px; margin-top: 50px; }
+        footer h5 { font-weight: 700; margin-bottom: 20px; }
+        footer a { color: white; text-decoration: none; font-size: 0.9rem; display: block; margin-bottom: 8px; }
+        footer a:hover { text-decoration: underline; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.2); margin-top: 30px; padding-top: 20px; text-align: center; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-3">
+                    <a href="#" class="text-dark text-decoration-none fw-bold"><i class="fas fa-bullhorn me-2"></i> Pendaftaran Mahasiswa Baru</a>
+                </div>
+                <div class="col-md-5">
+                    <div class="search-box w-100">
+                        <input type="text" class="form-control form-control-sm" placeholder="Cari">
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex justify-content-end align-items-center">
+                    <div class="social-icons me-3">
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                    <div class="call-center me-3">
+                        (0561) 577963 <span style="color: #0056b3; font-size: 0.8rem; font-weight: bold;">Prodi Sisfo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-ut sticky-top">
+        <div class="container position-relative"> 
+            <a class="navbar-brand d-flex align-items-center" href="allahuakbar.html">
+                <img src="logountan.png" alt="Logo Untan" height="60" class="me-2">
+                <div class="lh-1 d-none d-sm-block">
+                    <span class="fw-bold text-primary d-block fs-3">Universitas Tanjungpura</span>
+                    <small class="text-muted" style="font-size: 0.75rem;">Quality Is Our Concern</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle fw-bold text-primary" href="#" id="profilDropdown" role="button" data-bs-toggle="dropdown">Profil</a>
+                        <div class="dropdown-menu mega-menu" aria-labelledby="profilDropdown">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-12 mega-menu-col">
+                                        <h6>Tentang FMIPA</h6>
+                                        <ul>
+                                            <li><a href="sejarah.html">Sejarah</a></li>
+                                            <li><a href="visimisi.html">Visi, Misi dan Tujuan</a></li>
+                                            <li><a href="dosenstaff.html">Dosen staff</a></li>
+                                            <li><a href="akreditasi.html">Akreditasi</a></li>
+                                            <li><a href="fasilitas.html">Fasilitas</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="akademikDropdown" role="button" data-bs-toggle="dropdown">Akademik</a>
+                        <div class="dropdown-menu mega-menu" aria-labelledby="akademikDropdown">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-12 mega-menu-col">
+                                        <h6>Layanan Akademik</h6>
+                                        <ul>
+                                            <li><a href="#">Kurikulum</a></li>
+                                            <li><a href="#">Mata Kuliah</a></li>
+                                            <li><a href="#">Program MBKM</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="kemahasiswaanDropdown" role="button" data-bs-toggle="dropdown">Kemahasiswaan</a>
+                        <div class="dropdown-menu mega-menu" aria-labelledby="kemahasiswaanDropdown">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-12 mega-menu-col">
+                                        <h6>Info Mahasiswa & Alumni</h6>
+                                        <ul>
+                                            <li><a href="#">Organisasi Mahasiswa</a></li>
+                                            <li><a href="#">Prestasi Mahasiswa</a></li>
+                                            <li><a href="#">Beasiswa</a></li>
+                                            <li><a href="#">Ikatan Alumni</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="penelitianDropdown" role="button" data-bs-toggle="dropdown">Penelitian & PKM</a>
+                        <div class="dropdown-menu mega-menu" aria-labelledby="penelitianDropdown">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-12 mega-menu-col">
+                                        <h6>Aktivitas Riset</h6>
+                                        <ul>
+                                            <li><a href="#">Penelitian</a></li>
+                                            <li><a href="#">Pengabdian kepada Masyarakat</a></li>
+                                            <li><a href="#">Publikasi Penelitian Dosen/Mahasiswa</a></li>
+                                            <li><a href="#">Daftar Judul Penelitian Dosen dan Mahasiswa</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="bg-light py-3 border-bottom mb-5">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="allahuakbar.html" class="text-decoration-none text-muted">Beranda</a></li>
+                    <li class="breadcrumb-item active text-primary fw-bold" aria-current="page">Fasilitas</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <section class="container my-5">
+        <h1 class="page-title">Fasilitas Kampus</h1>
+        
+        <div class="row g-4">
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="facility-card">
+                    <img src="ruang kuliah.jpg" alt="Ruang Perkuliahan" class="facility-img">
+                    <h3 class="facility-title">Ruang Perkuliahan</h3>
+                    <p class="facility-desc">Ruang Perkuliahan merupakan fasilitas yang gunakan untuk melakukan kegiatan belajar mengajar.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="facility-card">
+                    <img src="labkom sisfo.jpg" alt="Lab Sisfo" class="facility-img">
+                    <h3 class="facility-title">Laboratorium Komputer Sisfo</h3>
+                    <p class="facility-desc">Laboratorium Komputer Sisfo merupakan fasilitas yang digunakan untuk melakukan praktikum pada matakuliah tertentu.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="facility-card">
+                    <img src="smart area.jpg" alt="Smart Area" class="facility-img">
+                    <h3 class="facility-title">Smart Area</h3>
+                    <p class="facility-desc">Smart Area dimanfaatkan oleh mahasiswa sebagai tempat untuk melakukan diskusi maupun tempat untuk mengerjakan tugas.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="facility-card">
+                    <img src="ruang dosen.jpg" alt="Ruang Dosen" class="facility-img">
+                    <h3 class="facility-title">Ruang Dosen</h3>
+                    <p class="facility-desc">Ruang yang dikhususkan oleh fakultas untuk digunakan oleh dosen Program Studi Sistem Informasi.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="facility-card">
+                    <img src="ruang baca.jpg" alt="Ruang Baca" class="facility-img">
+                    <h3 class="facility-title">Ruang Baca</h3>
+                    <p class="facility-desc">Ruang Baca sebagai ruang arsip tugas akhir mahasiswa FMIPA UNTAN dan buku bacaan yang dapat diakses oleh mahasiswa.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="facility-card">
+                    <img src="labkom.fmipa.jpg" alt="Lab FMIPA" class="facility-img">
+                    <h3 class="facility-title">LabKom FMIPA</h3>
+                    <p class="facility-desc">Laboratorium Komputer yang dimanfaatkan untuk melakukan kegiatan belajar mengajar khususnya pada mata kuliah praktikum.</p>
+                </div>
+            </div>
+
+             <div class="col-lg-4 col-md-6">
+                <div class="facility-card">
+                    <img src="taman mipa.jpg" alt="Taman FMIPA" class="facility-img">
+                    <h3 class="facility-title">Taman FMIPA UNTAN</h3>
+                    <p class="facility-desc">Taman memperindah halaman FMIPA UNTAN</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="facility-card">
+                    <img src="mushola.jpg" alt="Mushola" class="facility-img">
+                    <h3 class="facility-title">Mushola</h3>
+                    <p class="facility-desc">Fasilitas yang disiapkan oleh fakultas untuk umat muslim agar ibadah yang dapat melakukan ibadah dengan tenang dan nyaman.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="facility-card">
+                    <img src="ruang ti.jpg" alt="Ruang Inovasi" class="facility-img">
+                    <h3 class="facility-title">Ruang Inovasi Teknologi Informasi</h3>
+                    <p class="facility-desc">Ruang khusus diskusi dan pertemuan tim dalam pengembangan teknologi informasi.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <img src="logohitam.png" alt="Logo Untan Putih" style="width: 100px; margin-bottom: 20px; filter: invert(1); mix-blend-mode: screen;">
+                    <p>Universitas Tanjungpura JL. Prof. Dr. H. Hadari Nawawi - Kode Pos: 78124</p>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5>Kontak</h5>
+                    <p><i class="fas fa-phone me-2"></i> (0561) 577963</p>
+                    <p><i class="fas fa-envelope me-2"></i> kaprodi-si@fmipa.untan.ac.id</p>
+                </div>
+                <div class="col-lg-5 mb-4">
+                    <p>&copy; Universitas Tanjungpura 1959 - 2025</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
